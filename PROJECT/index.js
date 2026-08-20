@@ -1,26 +1,12 @@
-const express = require("express");
+const express = require('express');
 const app = express();
+const packages = require('./data/tour');
+const tourRoutes = require('./routes/tourRoutes');
 
-const packages = require("./Data/tour");
+app.use(express.json());
+app.use('/api', tourRoutes);
 
-app.get('/',(req,res)=>{
-    res.send('hello world');
+
+app.listen(3000, () => {
+  console.log("Server is running on 3000");
 });
-
-app.get("/packages",(req,res)=>{
-    res.json(packages);
-});
-
-app.get("/packages/:id",(req,res)=>{
-    const packageId = parseInt(req.params.id);
-    const selectedPackage = packages.find(pkg => pkg.id === packageId);
-    if(!selectedPackage){
-        return res.status(404).json({message:"Package not found"});
-    }
-    res.json(selectedPackage);
-});
-
-app.listen(3000,()=>{
-    console.log("server is running on port 3000");  
-});
-0
