@@ -1,18 +1,13 @@
-const fs = require('fs');
-const path = require('path');
-const tourFilePath = path.join(__dirname, '../data/tour.json');
+const express = require('express');
+const router = express.Router();
+const tourController = require('../controller/tourController');
 
-const getAll = () => {
-    const tourData = fs.readFileSync(tourFilePath, 'utf-8');
-    return JSON.parse(tourData).tours;
-};
+//Route to get all tours
+router.get('/tours', tourController.getAllTours);
 
-const getById = (id) => {
-    const tours = getAll();
-    return tours.find(tour => tour.id === id);
-}
+//Route to get a specific tour by ID
+router.get('tours/:id', tourController.getTourById);
 
-module.exports = {
-    getAll,
-    getById
-};
+router.get('/tours/search' , tourController.getTourById)
+
+module.exports = router; 
